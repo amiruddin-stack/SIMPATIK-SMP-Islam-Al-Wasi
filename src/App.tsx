@@ -25,40 +25,6 @@ import { StudentPortalPage } from './pages/StudentPortalPage';
 import { StudentProfilePage } from './pages/StudentProfilePage';
 import { AccountPage } from './pages/AccountPage';
 
-// Temporary public entry: login remains intact and can be restored by changing this flag.
-const LOGIN_DISABLED_TEMPORARILY = true;
-
-function TemporaryPublicDashboard() {
-  return (
-    <main className="min-h-screen bg-[#F7FBF8] px-4 py-8 text-slate-800 sm:px-6">
-      <section className="mx-auto max-w-4xl">
-        <div className="rounded-[28px] bg-gradient-to-br from-[#045f4e] via-[#0b8c79] to-[#2fc4a6] p-6 text-white shadow-lg sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">SMP Islam Al-Wasi’ · Maros</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">SIMPATIK</h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-white/90 sm:text-base">Sistem Informasi Manajemen &amp; Pembelajaran. Aplikasi sedang berada dalam mode dashboard sementara tanpa login.</p>
-          <span className="mt-5 inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-semibold">Mode sementara · Dashboard publik</span>
-        </div>
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {[
-            { value: '3', label: 'Tingkat kelas', detail: 'VII · VIII · IX' },
-            { value: '120', label: 'Siswa terdaftar', detail: 'Jumlah siswa di database' },
-            { value: '18', label: 'Mata pelajaran', detail: 'Daftar mapel sekolah' },
-          ].map((card) => (
-            <article key={card.label} className="rounded-2xl border border-[#D5EADB] bg-white p-5 shadow-sm">
-              <p className="text-3xl font-black text-[#087F49]">{card.value}</p>
-              <h2 className="mt-1 text-sm font-bold">{card.label}</h2>
-              <p className="mt-1 text-xs text-slate-500">{card.detail}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-          Login dan fitur internal tidak dihapus. Presensi, jurnal, nilai, profil siswa, serta pengelolaan data tetap tidak ditampilkan di mode publik.
-        </div>
-      </section>
-    </main>
-  );
-}
-
 function ComingSoonPage({ title, description }: { title: string; description: string }) {
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-6 text-center">
@@ -161,8 +127,6 @@ function AppContent() {
 
   const registrationType = new URLSearchParams(window.location.search).get('daftar');
   if (registrationType === 'guru' || registrationType === 'siswa') return <RegistrationPage type={registrationType} />;
-
-  if (LOGIN_DISABLED_TEMPORARILY) return <TemporaryPublicDashboard />;
 
   if (!currentUser) return <LoginPage />;
 
